@@ -1,0 +1,784 @@
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* =====================================================
+   GLAMORA - style.css
+   Theme: pastel pink, lavender and white
+   ===================================================== */
+
+/* ---------- 1. Colours and fonts (our "settings") ---------- */
+:root {
+  --bg: #fff8fc;            /* page background: very light pink */
+  --white: #ffffff;
+  --pink: #ffd1e3;
+  --pink-deep: #f58fb8;
+  --lavender: #e4d7fb;
+  --violet: #cdb8f5;
+  --purple: #7d52c4;        /* main button colour */
+  --purple-dark: #633ca8;   /* button colour on hover */
+  --text: #43305f;          /* dark plum for headings */
+  --text-soft: #6f5d8a;     /* softer colour for paragraphs */
+  --shadow: 0 10px 30px rgba(125, 82, 196, 0.12);
+  --shadow-big: 0 18px 40px rgba(125, 82, 196, 0.22);
+
+  --font-heading: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. Basic reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Makes the "hidden" attribute always win, even if another rule sets display */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Keeps content centred and not too wide */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ---------- 3. Header ---------- */
+.site-header {
+  padding: 18px 0;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* small pink dot before the logo name */
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: var(--pink-deep);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* ---------- 4. Hero section ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;            /* hides the decorative circles that go outside */
+  text-align: center;
+  padding: 56px 0 72px;
+}
+
+/* Two big soft circles behind the heading (decoration only) */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.hero::before {
+  width: 320px;
+  height: 320px;
+  background: var(--pink);
+  top: -120px;
+  left: -90px;
+  opacity: 0.7;
+  animation: float 7s ease-in-out infinite;
+}
+
+.hero::after {
+  width: 260px;
+  height: 260px;
+  background: var(--lavender);
+  bottom: -100px;
+  right: -70px;
+  animation: float 9s ease-in-out infinite reverse;
+}
+
+/* Keep the real content above the circles */
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label {
+  display: inline-block;
+  background: var(--white);
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 8vw, 4.4rem);   /* grows and shrinks with screen size */
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+/* Pink highlight behind the word "Glamora" */
+.brand {
+  color: var(--purple);
+  background: linear-gradient(transparent 62%, var(--pink) 62%);
+  padding: 0 6px;
+}
+
+.tagline {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+.hero-link {
+  display: inline-block;
+  background: var(--white);
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--violet);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.hero-link:hover {
+  background: var(--purple);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* ---------- 5. Game cards section ---------- */
+.games {
+  padding: 24px 0 80px;
+}
+
+.games h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* The grid: 1 column on phones (changed below for bigger screens) */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.game-card {
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  animation: fade-up 0.7s ease both;
+}
+
+/* Each card appears a little later than the one before it */
+.game-card:nth-child(2) { animation-delay: 0.1s; }
+.game-card:nth-child(3) { animation-delay: 0.2s; }
+.game-card:nth-child(4) { animation-delay: 0.3s; }
+
+.game-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-big);
+  border-color: var(--pink);
+}
+
+/* Each card gets its own pastel colour through the --tint variable */
+.tint-pink     { --tint: var(--pink); }
+.tint-lavender { --tint: var(--lavender); }
+.tint-blush    { --tint: #ffe3ee; }
+.tint-violet   { --tint: var(--violet); }
+
+.card-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+
+.game-card:hover .card-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.icon-text {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.icon-emoji {
+  font-size: 2.2rem;
+}
+
+/* Simon Says icon: four small coloured squares */
+.simon-icon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.simon-icon span {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.simon-icon span:nth-child(1) { background: var(--pink-deep); }
+.simon-icon span:nth-child(2) { background: var(--purple); }
+.simon-icon span:nth-child(3) { background: var(--white); }
+.simon-icon span:nth-child(4) { background: #b79df0; }
+
+.game-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.game-card p {
+  color: var(--text-soft);
+  margin-bottom: 24px;
+  flex-grow: 1;   /* pushes the button to the bottom so all buttons line up */
+}
+
+/* ---------- 6. Play Now button ---------- */
+.play-btn {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--purple);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.play-btn:hover {
+  background: var(--purple-dark);
+  transform: scale(1.04);
+}
+
+.play-btn:active {
+  transform: scale(0.98);
+}
+
+/* Visible outline for keyboard users */
+.play-btn:focus-visible,
+.hero-link:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 24px 0;
+  background: var(--lavender);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* ---------- 8. Game screen (shared by all games) ---------- */
+.game-view {
+  padding: 16px 0 80px;
+}
+
+.back-btn {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--purple);
+  background: var(--white);
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.back-btn:hover {
+  background: var(--purple);
+  color: var(--white);
+  transform: translateX(-4px);
+}
+
+.back-btn:focus-visible,
+.choice-btn:focus-visible,
+.restart-btn:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+/* The white card that holds one game */
+.game-panel {
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 28px 20px 32px;
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-align: center;
+  animation: fade-up 0.5s ease both;
+}
+
+.game-panel h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin-bottom: 8px;
+}
+
+.instructions {
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin: 0 auto 24px;
+}
+
+/* ---------- 8a. Rock Paper Scissors ---------- */
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.score-box {
+  flex: 1;
+  max-width: 140px;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.score-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.score-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--purple);
+}
+
+/* The two hands facing each other */
+.arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hand-box {
+  flex: 1;
+  max-width: 130px;
+  aspect-ratio: 1;
+  background: var(--lavender);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hand {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--purple);
+}
+
+.hand-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.vs {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--pink-deep);
+}
+
+/* A fist that shakes up and down before the result */
+.shaking {
+  display: inline-block;
+  animation: shake 0.4s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25%      { transform: rotate(-16deg) translateY(-8px); }
+  75%      { transform: rotate(16deg) translateY(-8px); }
+}
+
+/* The message under the hands */
+.result-message {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px 22px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.result-win  { background: var(--purple); color: var(--white); }
+.result-lose { background: var(--pink);   color: var(--text); }
+.result-draw { background: var(--lavender); color: var(--text); }
+
+/* The three buttons: Rock, Paper, Scissors */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--white);
+  border: 2px solid var(--violet);
+  border-radius: 20px;
+  padding: 14px 4px;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.choice-emoji {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: var(--pink);
+  border-color: var(--pink-deep);
+  transform: translateY(-5px);
+}
+
+.choice-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.restart-btn {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--purple);
+  background: transparent;
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.restart-btn:hover {
+  background: var(--purple);
+  color: var(--white);
+}
+
+/* ---------- 8b. Number Guessing ---------- */
+.guess-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.guess-input {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  width: 140px;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+
+.guess-input:focus {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 2px;
+}
+
+.guess-input:disabled {
+  opacity: 0.5;
+}
+
+.guess-submit {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--purple);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.guess-submit:hover:not(:disabled) {
+  background: var(--purple-dark);
+  transform: scale(1.04);
+}
+
+.guess-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.guess-submit:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- 8c. Simon Says ---------- */
+.simon-pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: min(300px, 100%);
+  margin: 0 auto 24px;
+}
+
+.simon-pad {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 28px;
+  cursor: pointer;
+  opacity: 0.55;                 /* dim when not lit */
+  transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.simon-pad:hover {
+  opacity: 0.8;
+}
+
+/* The pad that is currently lit up */
+.simon-pad.lit {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 6px var(--white), 0 0 28px rgba(125, 82, 196, 0.45);
+}
+
+.simon-pad:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+.pad-pink     { background: #f58fb8; }
+.pad-lavender { background: #b79df0; }
+.pad-mint     { background: #7fd6b0; }
+.pad-sky      { background: #7fbff0; }
+
+.simon-start {
+  display: block;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--purple);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 40px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.simon-start:hover {
+  background: var(--purple-dark);
+  transform: scale(1.04);
+}
+
+.simon-start:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- 8d. Tic Tac Toe ---------- */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(300px, 100%);
+  margin: 0 auto 24px;
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  background: var(--lavender);
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  background: var(--violet);
+  transform: scale(1.04);
+}
+
+/* A filled cell cannot be clicked again, so keep its colour clear */
+.ttt-cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.ttt-cell:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+.ttt-cell.x-mark { color: var(--purple); }
+.ttt-cell.o-mark { color: var(--pink-deep); }
+
+/* The three cells that make the winning line */
+.ttt-cell.win-cell {
+  background: var(--pink);
+}
+
+.ttt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- 9. Toast (small pop-up message) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 120px);   /* hidden below the screen */
+  background: var(--text);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-big);
+  max-width: calc(100% - 32px);
+  text-align: center;
+  opacity: 0;
+  transition: transform 0.4s, opacity 0.4s;
+  z-index: 10;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);       /* slides up into view */
+  opacity: 1;
+}
+
+/* ---------- 10. Animations ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(18px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 11. Responsive layout ---------- */
+/* Tablets: 2 cards per row, roomier game panel */
+@media (min-width: 600px) {
+  .game-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .game-panel {
+    padding: 40px 40px 44px;
+  }
+
+  .hand {
+    font-size: 3.6rem;
+  }
+
+  .choice-btn {
+    font-size: 1.05rem;
+    padding: 18px 8px;
+  }
+}
+
+/* Laptops and desktops: 4 cards per row */
+@media (min-width: 1000px) {
+  .game-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

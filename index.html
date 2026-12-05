@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">  <link rel="stylesheet" href="style.css">
+</head><body>
+<title>Glamora</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+
+
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" id="logo-link" href="#top">Glamora</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================
+         VIEW 1: HOMEPAGE
+         Everything on the homepage lives inside this one box,
+         so JavaScript can hide or show it all at once.
+         ===================================================== -->
+    <div id="home-view">
+
+      <!-- Hero (heading + tagline) -->
+      <section class="hero">
+        <div class="container">
+          <p class="hero-label">Your mini gaming hub</p>
+          <h1>Welcome to <span class="brand">Glamora</span></h1>
+          <p class="tagline">Pick a game. Play. Have Fun!</p>
+          <a class="hero-link" href="#games">Choose a game</a>
+        </div>
+      </section>
+
+      <!-- Game cards -->
+      <section class="games" id="games">
+        <div class="container">
+          <h2>Choose your game</h2>
+
+          <div class="game-grid">
+
+            <!-- Card 1: Simon Says -->
+            <article class="game-card tint-pink">
+              <div class="card-icon">
+                <div class="simon-icon">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <h3>Simon Says</h3>
+              <p>Watch the colours light up, then repeat the pattern. How long can you remember?</p>
+              <button class="play-btn" data-game="simon" data-name="Simon Says">Play Now</button>
+            </article>
+
+            <!-- Card 2: Tic Tac Toe -->
+            <article class="game-card tint-lavender">
+              <div class="card-icon">
+                <span class="icon-text">X O</span>
+              </div>
+              <h3>Tic Tac Toe</h3>
+              <p>The classic two-player battle. Get three in a row before your friend does.</p>
+              <button class="play-btn" data-game="tictactoe" data-name="Tic Tac Toe">Play Now</button>
+            </article>
+
+            <!-- Card 3: Rock Paper Scissors -->
+            <article class="game-card tint-blush">
+              <div class="card-icon">
+                <span class="icon-emoji">✊</span>
+              </div>
+              <h3>Rock Paper Scissors</h3>
+              <p>Face the computer in a quick duel of luck and guessing. First to win it all!</p>
+              <button class="play-btn" data-game="rps" data-name="Rock Paper Scissors">Play Now</button>
+            </article>
+
+            <!-- Card 4: Number Guessing Game -->
+            <article class="game-card tint-violet">
+              <div class="card-icon">
+                <span class="icon-text">?</span>
+              </div>
+              <h3>Number Guessing Game</h3>
+              <p>The computer hides a secret number. Use the hints to find it in the fewest tries.</p>
+              <button class="play-btn" data-game="guess" data-name="Number Guessing Game">Play Now</button>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- end of homepage view -->
+
+
+    <!-- =====================================================
+         VIEW 2: GAME SCREEN
+         Hidden at first (the "hidden" attribute).
+         Each game gets its own panel inside this section.
+         ===================================================== -->
+    <section class="game-view" id="game-view" hidden>
+      <div class="container">
+
+        <button class="back-btn" id="back-btn">&larr; Back to Home</button>
+
+        <!-- ---------- Rock Paper Scissors panel ---------- -->
+        <!-- The id is "rps-game": the game id "rps" + "-game" -->
+        <div class="game-panel" id="rps-game" hidden>
+          <h2>Rock Paper Scissors</h2>
+          <p class="instructions">
+            Pick one and the computer picks too. Rock beats scissors,
+            scissors beats paper, and paper beats rock.
+          </p>
+
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="score-box">
+              <span class="score-label">You</span>
+              <span class="score-number" id="rps-player-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Draws</span>
+              <span class="score-number" id="rps-draw-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Computer</span>
+              <span class="score-number" id="rps-computer-score">0</span>
+            </div>
+          </div>
+
+          <!-- The two hands facing each other -->
+          <div class="arena">
+            <div class="hand-box">
+              <span class="hand" id="rps-player-hand">?</span>
+              <span class="hand-label">You</span>
+            </div>
+            <span class="vs">VS</span>
+            <div class="hand-box">
+              <span class="hand" id="rps-computer-hand">?</span>
+              <span class="hand-label">Computer</span>
+            </div>
+          </div>
+
+          <!-- Result message for each round -->
+          <p class="result-message" id="rps-result" aria-live="polite">Make your choice!</p>
+
+          <!-- The three choice buttons -->
+          <div class="choices">
+            <button class="choice-btn" data-choice="rock">
+              <span class="choice-emoji">✊</span>Rock
+            </button>
+            <button class="choice-btn" data-choice="paper">
+              <span class="choice-emoji">✋</span>Paper
+            </button>
+            <button class="choice-btn" data-choice="scissors">
+              <span class="choice-emoji">✌️</span>Scissors
+            </button>
+          </div>
+
+          <button class="restart-btn" id="rps-restart">Restart Game</button>
+        </div>
+
+        <!-- ---------- Number Guessing panel ---------- -->
+        <div class="game-panel" id="guess-game" hidden>
+          <h2>Number Guessing</h2>
+          <p class="instructions">
+            The computer hides a secret number from 1 to 100.
+            Guess it, and use the hints to get closer.
+          </p>
+
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="score-box">
+              <span class="score-label">Attempts</span>
+              <span class="score-number" id="guess-attempts">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Best</span>
+              <span class="score-number" id="guess-best">-</span>
+            </div>
+          </div>
+
+          <!-- Hint message: "Too High", "Too Low" or "Correct" -->
+          <p class="result-message" id="guess-hint" aria-live="polite">Make your first guess!</p>
+
+          <!-- The guess form: a number box and a Guess button -->
+          <form class="guess-form" id="guess-form">
+            <input type="number" id="guess-input" class="guess-input"
+                   min="1" max="100" placeholder="1 to 100" required autocomplete="off">
+            <button type="submit" class="guess-submit">Guess</button>
+          </form>
+
+          <button class="restart-btn" id="guess-restart">New Game</button>
+        </div>
+
+        <!-- ---------- Simon Says panel ---------- -->
+        <div class="game-panel" id="simon-game" hidden>
+          <h2>Simon Says</h2>
+          <p class="instructions">
+            Watch the colours light up and remember the order.
+            Then repeat it. Every round adds one more colour.
+          </p>
+
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="score-box">
+              <span class="score-label">Level</span>
+              <span class="score-number" id="simon-level">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Score</span>
+              <span class="score-number" id="simon-score">0</span>
+            </div>
+          </div>
+
+          <!-- Status message -->
+          <p class="result-message" id="simon-status" aria-live="polite">Press Start to play.</p>
+
+          <!-- The four coloured pads (2 x 2 grid) -->
+          <div class="simon-pads">
+            <button class="simon-pad pad-pink" data-color="pink" aria-label="Pink"></button>
+            <button class="simon-pad pad-lavender" data-color="lavender" aria-label="Lavender"></button>
+            <button class="simon-pad pad-mint" data-color="mint" aria-label="Mint"></button>
+            <button class="simon-pad pad-sky" data-color="sky" aria-label="Sky blue"></button>
+          </div>
+
+          <button class="simon-start" id="simon-start">Start</button>
+        </div>
+
+        <!-- ---------- Tic Tac Toe panel ---------- -->
+        <div class="game-panel" id="tictactoe-game" hidden>
+          <h2>Tic Tac Toe</h2>
+          <p class="instructions">
+            Two players share this screen. Player X goes first.
+            Get three marks in a row, column or diagonal to win.
+          </p>
+
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="score-box">
+              <span class="score-label">X wins</span>
+              <span class="score-number" id="ttt-x-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Draws</span>
+              <span class="score-number" id="ttt-draw-score">0</span>
+            </div>
+            <div class="score-box">
+              <span class="score-label">O wins</span>
+              <span class="score-number" id="ttt-o-score">0</span>
+            </div>
+          </div>
+
+          <!-- Status message -->
+          <p class="result-message" id="ttt-status" aria-live="polite">Player X's turn</p>
+
+          <!-- The 3 x 3 board: nine cells, numbered 0 to 8 -->
+          <div class="ttt-board">
+            <button class="ttt-cell" data-index="0" aria-label="Square 1"></button>
+            <button class="ttt-cell" data-index="1" aria-label="Square 2"></button>
+            <button class="ttt-cell" data-index="2" aria-label="Square 3"></button>
+            <button class="ttt-cell" data-index="3" aria-label="Square 4"></button>
+            <button class="ttt-cell" data-index="4" aria-label="Square 5"></button>
+            <button class="ttt-cell" data-index="5" aria-label="Square 6"></button>
+            <button class="ttt-cell" data-index="6" aria-label="Square 7"></button>
+            <button class="ttt-cell" data-index="7" aria-label="Square 8"></button>
+            <button class="ttt-cell" data-index="8" aria-label="Square 9"></button>
+          </div>
+
+          <div class="ttt-actions">
+            <button class="restart-btn" id="ttt-new-round">New Round</button>
+            <button class="restart-btn" id="ttt-restart">Restart Game</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Glamora. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Small pop-up message (used for games that are not ready yet) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Our own JavaScript file (at the end so the page loads first) -->
+  
+
+
+
+  <script src="script.js"></script>
+</body></html>
